@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>팀점 뭐먹죠? — 뚝딱톤 2026</title>
+<meta name="description" content="팀 점심 메뉴를 건의 후 투표로 실시간 결정하는 웹" />
+<style>
+  :root{
+    --bg-1:#fef0f5; --bg-2:#eef3ff; --bg-3:#f3fff7;
+    --card:#ffffff; --text:#3a3a4a; --soft:#7a7a8c;
+    --primary:#ff8fb1; --primary-dark:#ff6d99;
+    --secondary:#8fb8ff; --secondary-dark:#6d99ff;
+    --accent:#ffd36e; --green:#5ec98a;
+    --radius:24px; --radius-sm:16px;
+    --shadow:0 14px 40px rgba(120,110,160,.18);
+    --shadow-sm:0 6px 18px rgba(120,110,160,.14);
+    --font:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:var(--font);color:var(--text);
+    background:linear-gradient(135deg,var(--bg-1),var(--bg-2) 50%,var(--bg-3));
+    background-attachment:fixed;-webkit-font-smoothing:antialiased;line-height:1.6;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 22px}
+  section{padding:54px 0}
+
+  /* hero */
+  .hero{text-align:center;padding:72px 22px 48px}
+  .hero-chars{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+  .hero-chars img{width:96px;height:96px;object-fit:contain;
+    filter:drop-shadow(0 10px 16px rgba(120,110,160,.22));animation:bob 3s ease-in-out infinite}
+  .hero-chars img:nth-child(2){animation-delay:.3s}
+  .hero-chars img:nth-child(3){animation-delay:.6s}
+  .hero-chars img:nth-child(4){animation-delay:.9s}
+  .hero-chars img:nth-child(5){animation-delay:1.2s}
+  @keyframes bob{50%{transform:translateY(-10px)}}
+  .badge{display:inline-block;background:#fff;color:var(--primary-dark);font-weight:800;
+    font-size:13px;letter-spacing:1px;padding:6px 14px;border-radius:999px;
+    box-shadow:var(--shadow-sm);margin-bottom:16px}
+  h1{font-size:clamp(34px,7vw,52px);letter-spacing:-1px;margin-bottom:10px}
+  .tagline{font-size:clamp(15px,3vw,19px);color:var(--soft);font-weight:600}
+  .by{margin-top:14px;font-size:14px;color:var(--soft)}
+  .by b{color:var(--primary-dark)}
+
+  /* card grids */
+  h2{font-size:clamp(22px,4vw,30px);margin-bottom:8px;text-align:center}
+  .sec-sub{text-align:center;color:var(--soft);margin-bottom:32px;font-weight:600}
+  .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px}
+
+  .flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+  .step{background:var(--card);border-radius:var(--radius-sm);box-shadow:var(--shadow-sm);
+    padding:18px 16px;text-align:center;position:relative}
+  .step-no{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;
+    border-radius:999px;background:var(--primary);color:#fff;font-weight:800;font-size:14px;margin-bottom:8px}
+  .step h3{font-size:16px;margin-bottom:4px}
+  .step p{font-size:13px;color:var(--soft)}
+
+  .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+  .feat .card{padding:22px}
+  .feat .emoji{font-size:30px;display:block;margin-bottom:8px}
+  .feat h3{font-size:17px;margin-bottom:6px}
+  .feat p{font-size:14px;color:var(--soft)}
+  .feat .hot{color:var(--primary-dark);font-weight:700}
+
+  .chars{display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
+  .char{text-align:center}
+  .char .ring{width:118px;height:118px;border-radius:50%;
+    background:radial-gradient(circle at 50% 38%,#fff7fb,#eef0fb);
+    box-shadow:var(--shadow-sm);display:flex;align-items:center;justify-content:center}
+  .char .ring img{width:84%;height:84%;object-fit:contain}
+  .char span{display:block;margin-top:8px;font-weight:700;font-size:14px;color:var(--soft)}
+
+  .stack{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:6px}
+  .chip{background:#fff;border:2px solid #ececf4;border-radius:999px;padding:8px 16px;
+    font-weight:700;font-size:14px}
+  .note{margin-top:20px;background:#fffaf0;border:1px dashed var(--accent);border-radius:var(--radius-sm);
+    padding:16px 18px;font-size:14px;color:#8a6d2e}
+
+  footer{text-align:center;padding:40px 22px 60px;color:var(--soft);font-size:14px}
+  footer .heart{color:var(--primary-dark);font-weight:800}
+</style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-chars">
+      <img src="./1.png" alt="캐릭터1" />
+      <img src="./2.png" alt="캐릭터2" />
+      <img src="./3.png" alt="캐릭터3" />
+      <img src="./4.png" alt="캐릭터4" />
+      <img src="./5.png" alt="캐릭터5" />
+    </div>
+    <span class="badge">🍱 뚝딱톤 2026</span>
+    <h1>팀점 뭐먹죠?</h1>
+    <p class="tagline">팀 점심 메뉴를 건의 후 투표로 <b>실시간</b> 결정하는 웹</p>
+    <p class="by">by <b>폴킴</b></p>
+  </header>
+
+  <section class="wrap">
+    <div class="card">
+      <h2>🤔 이게 뭐죠?</h2>
+      <p class="sec-sub" style="margin-bottom:18px">눈치게임으로 끝나는 점심 메뉴 정하기, 이제 그만해요</p>
+      <p style="color:var(--soft);font-weight:600;text-align:center;word-break:keep-all">
+        "아무거나요…"의 무한 루프를 끝내 드립니다. 방을 만들어 <b style="color:var(--text)">참가 코드</b>만 공유하면,
+        팀원 모두가 동시에 메뉴를 <b style="color:var(--text)">건의</b>하고 <b style="color:var(--text)">투표</b>해서
+        1등 메뉴를 정합니다. 눈치 볼 필요 없이, 익명에 가까운 동등한 한 표로 정해요.
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>🚶 진행 흐름</h2>
+    <p class="sec-sub">방 생성부터 결과까지 한 번에 이어져요</p>
+    <div class="flow">
+      <div class="step"><span class="step-no">1</span><h3>방 만들기</h3><p>참가 코드 발급 · 최대 인원 설정</p></div>
+      <div class="step"><span class="step-no">2</span><h3>대기방</h3><p>캐릭터 배정 · 방장이 시작</p></div>
+      <div class="step"><span class="step-no">3</span><h3>건의함</h3><p>60초 안에 메뉴 1개 건의</p></div>
+      <div class="step"><span class="step-no">4</span><h3>투표함</h3><p>30초 안에 후보 1개 투표</p></div>
+      <div class="step"><span class="step-no">5</span><h3>결과 🎉</h3><p>1등 메뉴 + 득표수 + 폭죽</p></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>✨ 특징</h2>
+    <p class="sec-sub">병맛 같지만 의외로 진지하게 만든 부분들이에요</p>
+    <div class="feat">
+      <div class="card"><span class="emoji">⚡</span><h3>실시간 동기화</h3><p>대기 인원·타이머·투표 현황이 모두에게 동시에 반영됩니다 (웹소켓).</p></div>
+      <div class="card"><span class="emoji">😲</span><h3>동점 놀람 이펙트</h3><p class="hot">동점이면 화면이 흔들리고 "동점 발생!" 연출과 함께 동점 후보로 재투표를 진행해요!</p></div>
+      <div class="card"><span class="emoji">⏱️</span><h3>서버 기준 타이머</h3><p>건의 60초 · 투표 30초로, 클라이언트 시계 차이 없이 동일하게 카운트다운돼요.</p></div>
+      <div class="card"><span class="emoji">🔁</span><h3>끊겨도 복귀</h3><p>새로고침·접속 끊김에도 재접속하면 방 상태가 그대로 유지돼요.</p></div>
+      <div class="card"><span class="emoji">👑</span><h3>방장 자동 위임</h3><p>방장이 나가도 남은 참가자에게 랜덤으로 방장이 넘어갑니다.</p></div>
+      <div class="card"><span class="emoji">🙈</span><h3>건의 후보 부족 처리</h3><p>건의가 2개 미만이면 다 같이 대기방으로 돌아가요.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>🐣 우리 팀 마스코트</h2>
+    <p class="sec-sub">대기방에 들어오면 5종 캐릭터 중 하나가 무작위 배정돼요</p>
+    <div class="chars">
+      <div class="char"><div class="ring"><img src="./1.png" alt="마스코트1" /></div></div>
+      <div class="char"><div class="ring"><img src="./2.png" alt="마스코트2" /></div></div>
+      <div class="char"><div class="ring"><img src="./3.png" alt="마스코트3" /></div></div>
+      <div class="char"><div class="ring"><img src="./4.png" alt="마스코트4" /></div></div>
+      <div class="char"><div class="ring"><img src="./5.png" alt="마스코트5" /></div></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="card" style="text-align:center">
+      <h2>🛠️ 어떻게 만들었나요</h2>
+      <p class="sec-sub" style="margin-bottom:18px">바이브 코딩으로 뚝딱 만들었어요</p>
+      <div class="stack">
+        <span class="chip">React + Vite</span>
+        <span class="chip">TypeScript</span>
+        <span class="chip">Node.js + Express</span>
+        <span class="chip">Socket.IO</span>
+        <span class="chip">In-memory (No DB)</span>
+      </div>
+      <div class="note">
+        ℹ️ 이 페이지는 출품작 <b>소개용</b> 페이지입니다. 실제 앱은 실시간 멀티플레이를 위해
+        Node + Socket.IO 서버가 필요하여, 상시 가동 서버(또는 로컬 환경)에서 구동됩니다.
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>팀점 뭐먹죠? · 뚝딱톤 2026</p>
+    <p>made with <span class="heart">🍱</span> by 폴킴</p>
+  </footer>
+
+</body>
+</html>

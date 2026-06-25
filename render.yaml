@@ -1,0 +1,16 @@
+# Render Blueprint — 단일 상시 서버로 teamjeommo 배포
+# (서버가 빌드된 client/dist 까지 함께 서빙)
+services:
+  - type: web
+    name: teamjeommo
+    runtime: node
+    plan: free
+    # client 빌드 → server 의존성 설치
+    buildCommand: cd client && npm install && npm run build && cd ../server && npm install
+    # tsx 로 서버 실행 (PORT 는 Render 가 자동 주입)
+    startCommand: cd server && npm start
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
