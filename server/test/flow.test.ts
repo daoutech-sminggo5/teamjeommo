@@ -76,7 +76,7 @@ function joinRoom(c: Client, code: string, name: string): Promise<void> {
 const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
 /** 단계가 기대 phase 가 될 때까지 대기 */
-async function waitPhase(c: Client, phase: string, timeout = 2000): Promise<void> {
+async function waitPhase(c: Client, phase: string, timeout = 6000): Promise<void> {
   const start = Date.now();
   while (Date.now() - start < timeout) {
     if (c.state?.phase === phase) return;
@@ -110,8 +110,10 @@ async function main(): Promise<void> {
     assert(b.state?.isHost === false && cc.state?.isHost === false, '참가자는 방장 아님');
 
     host.sock.emit('startGame');
+    await waitPhase(host, 'starting', 1000);
+    assert(host.state?.phase === 'starting' && host.state?.phaseEndsAt !== null, '시작 → 카운트다운(starting) 단계 진입 + 종료시각 동기화');
     await waitPhase(host, 'suggest');
-    assert(true, '시작 → 건의함 단계 진입');
+    assert(true, '카운트다운 후 건의함 단계 진입');
 
     // 후보 2개 이상 (초밥 2, 마라탕 1) → 조기 종료
     await pick(host, '초밥');

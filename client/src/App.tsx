@@ -9,6 +9,7 @@ import {
 } from './socket.ts';
 import { MainScreen } from './screens/MainScreen.tsx';
 import { WaitingRoom } from './screens/WaitingRoom.tsx';
+import { StartCountdown } from './screens/StartCountdown.tsx';
 import { SuggestBox } from './screens/SuggestBox.tsx';
 import { VoteBox } from './screens/VoteBox.tsx';
 import { ResultScreen } from './screens/ResultScreen.tsx';
@@ -148,6 +149,8 @@ export function App() {
             onLeave={handleReturnToMain}
           />
         );
+      case 'starting':
+        return <StartCountdown state={state} />;
       case 'suggest':
         return <SuggestBox state={state} onSelect={handleSelect} onSubmit={handleSubmit} />;
       case 'vote':

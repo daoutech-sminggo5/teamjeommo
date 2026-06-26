@@ -2,7 +2,7 @@
 // 재접속 유지, 방장 위임 등 모든 실시간 처리를 담당한다.
 import type { Server, Socket } from 'socket.io';
 import type { ClientToServer, ServerToClient, TallyEntry } from './protocol';
-import { SUGGEST_SECONDS, VOTE_SECONDS } from './protocol';
+import { START_COUNTDOWN_SECONDS, SUGGEST_SECONDS, VOTE_SECONDS } from './protocol';
 import {
   type Participant,
   type Room,
@@ -201,7 +201,7 @@ export class GameServer {
     const { room, me } = ctx;
     if (!me.isHost) return;
     if (room.phase !== 'waiting') return;
-    this.startSuggest(room);
+    this.startCountdown(room);
   }
 
   // ---------- phase transitions ----------
@@ -210,6 +210,16 @@ export class GameServer {
       p.selection = null;
       p.submitted = false;
     }
+  }
+
+  // 시작 버튼 → 3초 카운트다운 후 건의함 시작 (모든 참가자 동기화)
+  private startCountdown(room: Room): void {
+    room.phase = 'starting';
+    room.candidates = [];
+    room.result = null;
+    this.resetSelections(room);
+    this.setPhaseTimer(room, START_COUNTDOWN_SECONDS, () => this.startSuggest(room));
+    this.broadcast(room);
   }
 
   private startSuggest(room: Room): void {

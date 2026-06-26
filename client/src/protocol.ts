@@ -1,6 +1,6 @@
 // protocol.ts — Socket.IO 통신 계약 (server/src/protocol.ts 와 100% 동일하게 유지할 것)
 
-export type Phase = 'waiting' | 'suggest' | 'vote' | 'result';
+export type Phase = 'waiting' | 'starting' | 'suggest' | 'vote' | 'result';
 
 /** 다른 참가자에게도 공개되는 멤버 정보 (방장 여부는 노출하지 않음) */
 export interface PublicMember {
@@ -66,6 +66,7 @@ export interface ServerToClient {
   kicked: (p: { reason: string }) => void; // 방 종료/퇴장
 }
 
+export const START_COUNTDOWN_SECONDS = 3;
 export const SUGGEST_SECONDS = 60;
 export const VOTE_SECONDS = 30;
 export const CHARACTER_COUNT = 5;
