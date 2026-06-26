@@ -44,6 +44,15 @@
   .by{margin-top:14px;font-size:14px;color:var(--soft)}
   .by b{color:var(--primary-dark)}
 
+  /* CTA */
+  .cta{display:inline-flex;align-items:center;gap:8px;margin-top:24px;
+    background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;
+    font-weight:800;font-size:18px;padding:16px 36px;border-radius:999px;
+    box-shadow:0 10px 24px rgba(255,109,153,.4);transition:transform .12s,box-shadow .15s}
+  .cta:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(255,109,153,.5)}
+  .cta:active{transform:translateY(0)}
+  .cta-note{margin-top:10px;font-size:13px;color:var(--soft)}
+
   /* card grids */
   h2{font-size:clamp(22px,4vw,30px);margin-bottom:8px;text-align:center}
   .sec-sub{text-align:center;color:var(--soft);margin-bottom:32px;font-weight:600}
@@ -96,6 +105,8 @@
     <h1>팀점 뭐먹죠?</h1>
     <p class="tagline">팀 점심 메뉴를 건의 후 투표로 <b>실시간</b> 결정하는 웹</p>
     <p class="by">by <b>폴킴</b></p>
+    <a class="cta" href="https://teamjeommo.onrender.com/" target="_blank" rel="noopener">🚀 지금 바로 해보기</a>
+    <p class="cta-note">처음 접속은 서버를 깨우느라 30~50초 걸릴 수 있어요</p>
   </header>
 
   <section class="wrap">
@@ -159,8 +170,9 @@
         <span class="chip">In-memory (No DB)</span>
       </div>
       <div class="note">
-        ℹ️ 이 페이지는 출품작 <b>소개용</b> 페이지입니다. 실제 앱은 실시간 멀티플레이를 위해
-        Node + Socket.IO 서버가 필요하여, 상시 가동 서버(또는 로컬 환경)에서 구동됩니다.
+        ✅ 실제 앱이 아래 주소에서 <b>동작 중</b>입니다 —
+        <a href="https://teamjeommo.onrender.com/" target="_blank" rel="noopener" style="color:#8a6d2e;font-weight:800">teamjeommo.onrender.com</a><br>
+        실시간 멀티플레이를 위해 Node + Socket.IO 상시 서버에서 구동되며, 무료 호스팅 특성상 첫 접속은 서버를 깨우느라 잠시(30~50초) 느릴 수 있어요.
       </div>
     </div>
   </section>
