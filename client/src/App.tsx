@@ -15,6 +15,7 @@ import { VoteBox } from './screens/VoteBox.tsx';
 import { ResultScreen } from './screens/ResultScreen.tsx';
 import { Toast } from './components/Toast.tsx';
 import { SurpriseEffect } from './components/SurpriseEffect.tsx';
+import { useRemaining, isUrgent } from './useRemaining.ts';
 
 type View = 'main' | 'room';
 
@@ -30,6 +31,14 @@ export function App() {
 
   const toastTimer = useRef<number | null>(null);
   const surpriseTimer = useRef<number | null>(null);
+
+  // 타이머가 도는 단계(건의/투표)에서만 남은 시간을 추적해 촉박함(<5초)을 감지
+  const timerEndsAt =
+    roomState && (roomState.phase === 'suggest' || roomState.phase === 'vote')
+      ? roomState.phaseEndsAt
+      : null;
+  const remaining = useRemaining(timerEndsAt);
+  const urgent = isUrgent(timerEndsAt, remaining);
 
   function showToast(message: string) {
     setToast(message);
@@ -181,7 +190,7 @@ export function App() {
   }
 
   return (
-    <div className={`app${surprise ? ' app--shake' : ''}`}>
+    <div className={`app${surprise ? ' app--shake' : ''}${urgent ? ' app--urgent' : ''}`}>
       {view === 'room' && roomState ? (
         renderRoom(roomState)
       ) : rejoining ? (

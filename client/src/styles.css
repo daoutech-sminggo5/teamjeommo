@@ -671,6 +671,25 @@ body {
   animation: surprise-shake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
 }
 
+/* ---------- 남은 시간 5초 미만: 촉박함 알림 화면 떨림 ---------- */
+.app--urgent {
+  animation: urgent-shake 0.4s ease-in-out infinite;
+}
+
+@keyframes urgent-shake {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-3px, 1px) rotate(-0.4deg); }
+  40% { transform: translate(3px, -1px) rotate(0.4deg); }
+  60% { transform: translate(-2px, 2px) rotate(-0.3deg); }
+  80% { transform: translate(2px, -2px) rotate(0.3deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app--urgent {
+    animation: none;
+  }
+}
+
 .surprise-overlay {
   position: fixed;
   inset: 0;
