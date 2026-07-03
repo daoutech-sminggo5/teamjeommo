@@ -130,6 +130,10 @@ export function App() {
     socket.emit('submit');
   }
 
+  function handleAbstain() {
+    socket.emit('abstain');
+  }
+
   function handleReturnToMain() {
     socket.emit('returnToMain');
     clearSession();
@@ -152,9 +156,23 @@ export function App() {
       case 'starting':
         return <StartCountdown state={state} />;
       case 'suggest':
-        return <SuggestBox state={state} onSelect={handleSelect} onSubmit={handleSubmit} />;
+        return (
+          <SuggestBox
+            state={state}
+            onSelect={handleSelect}
+            onSubmit={handleSubmit}
+            onAbstain={handleAbstain}
+          />
+        );
       case 'vote':
-        return <VoteBox state={state} onSelect={handleSelect} onSubmit={handleSubmit} />;
+        return (
+          <VoteBox
+            state={state}
+            onSelect={handleSelect}
+            onSubmit={handleSubmit}
+            onAbstain={handleAbstain}
+          />
+        );
       case 'result':
         return <ResultScreen state={state} onReturn={handleReturnToMain} />;
       default:

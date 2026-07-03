@@ -148,7 +148,7 @@ export function MainScreen({ onCreate, onJoin }: MainScreenProps) {
             <label className="field">
               <span className="field-label">참가 코드</span>
               <input
-                className="input input-code"
+                className="input"
                 type="text"
                 maxLength={6}
                 value={joinCode}

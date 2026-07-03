@@ -41,6 +41,7 @@ export class GameServer {
     socket.on('startGame', () => this.onStart(socket));
     socket.on('selectItem', (p) => this.onSelect(socket, p));
     socket.on('submit', () => this.onSubmit(socket));
+    socket.on('abstain', () => this.onAbstain(socket));
     socket.on('returnToMain', () => this.onReturnToMain(socket));
     socket.on('disconnect', () => this.onDisconnect(socket));
   }
@@ -332,6 +333,19 @@ export class GameServer {
     const { room, me } = ctx;
     if (room.phase !== 'suggest' && room.phase !== 'vote') return;
     if (!me.selection) return;
+    me.submitted = true;
+    this.broadcast(room);
+    this.maybeAdvance(room);
+  }
+
+  // 기권: 선택 없이 제출 완료 처리 (건의/투표 공통). 집계에서는 제외됨.
+  private onAbstain(socket: IOSocket): void {
+    const ctx = this.ctx(socket);
+    if (!ctx) return;
+    const { room, me } = ctx;
+    if (room.phase !== 'suggest' && room.phase !== 'vote') return;
+    if (me.submitted) return;
+    me.selection = null;
     me.submitted = true;
     this.broadcast(room);
     this.maybeAdvance(room);

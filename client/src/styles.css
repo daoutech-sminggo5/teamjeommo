@@ -484,6 +484,10 @@ body {
   margin-top: 4px;
 }
 
+.abstain-btn {
+  margin-top: 10px;
+}
+
 /* ---------- timer ---------- */
 .timer {
   min-width: 110px;

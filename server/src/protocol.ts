@@ -56,6 +56,7 @@ export interface ClientToServer {
   startGame: () => void;
   selectItem: (p: { item: string }) => void; // 임시 선택 (건의/투표 공통)
   submit: () => void; // 최종선택 / 투표 확정
+  abstain: () => void; // 기권 (선택 없이 제출 완료 처리)
   returnToMain: () => void;
 }
 

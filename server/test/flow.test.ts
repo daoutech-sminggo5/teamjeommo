@@ -92,6 +92,11 @@ async function pick(c: Client, item: string): Promise<void> {
   await wait(30);
 }
 
+async function abstain(c: Client): Promise<void> {
+  c.sock.emit('abstain');
+  await wait(30);
+}
+
 async function main(): Promise<void> {
   await startServer();
 
@@ -254,6 +259,40 @@ async function main(): Promise<void> {
     );
     host.sock.disconnect();
     b2.sock.disconnect();
+  }
+
+  // ===== 시나리오 6: 기권 처리 (건의/투표) =====
+  console.log('\n[시나리오 6] 기권 처리 — 건의/투표');
+  {
+    const host = await connect();
+    const code = await createRoom(host, '방장', 4);
+    const b = await connect();
+    const cc = await connect();
+    await joinRoom(b, code, '비비');
+    await joinRoom(cc, code, '씨씨');
+    await wait(50);
+    host.sock.emit('startGame');
+    await waitPhase(host, 'suggest');
+
+    // host·b 건의, cc 기권 → 기권자는 후보에 기여 안 함, 전원 제출로 조기 종료
+    await pick(host, '초밥');
+    await pick(b, '국밥');
+    await abstain(cc);
+    await waitPhase(host, 'vote');
+    assert((host.state?.candidates.length ?? 0) === 2, '기권자는 후보에 기여하지 않음 (후보 2개)');
+
+    // 투표: host·b 초밥, cc 기권 → 초밥 2표
+    await pick(host, '초밥');
+    await pick(b, '초밥');
+    await abstain(cc);
+    await waitPhase(host, 'result');
+    assert(
+      host.state?.result?.winner === '초밥' && host.state?.result?.votes === 2,
+      '기권 1명 제외, 초밥 2표로 선정'
+    );
+    host.sock.disconnect();
+    b.sock.disconnect();
+    cc.sock.disconnect();
   }
 
   await wait(100);

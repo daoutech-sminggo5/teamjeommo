@@ -6,9 +6,11 @@ interface SuggestBoxProps {
   state: RoomState;
   onSelect: (item: string) => void;
   onSubmit: () => void;
+  onAbstain: () => void;
 }
 
-export function SuggestBox({ state, onSelect, onSubmit }: SuggestBoxProps) {
+export function SuggestBox({ state, onSelect, onSubmit, onAbstain }: SuggestBoxProps) {
+  const abstained = state.iSubmitted && state.mySelection === null;
   const submittedCount = state.members.filter((m) => m.submitted).length;
   const total = state.members.length;
 
@@ -24,8 +26,8 @@ export function SuggestBox({ state, onSelect, onSubmit }: SuggestBoxProps) {
           <aside className="phase-status">
             {state.iSubmitted ? (
               <div className="status-locked">
-                <div className="status-emoji">✅</div>
-                <p className="status-main">건의 완료!</p>
+                <div className="status-emoji">{abstained ? '🙅' : '✅'}</div>
+                <p className="status-main">{abstained ? '기권했어요' : '건의 완료!'}</p>
                 <p className="status-sub">다른 사람을 기다리는 중…</p>
               </div>
             ) : (
@@ -69,6 +71,13 @@ export function SuggestBox({ state, onSelect, onSubmit }: SuggestBoxProps) {
             onClick={onSubmit}
           >
             {state.iSubmitted ? '제출 완료' : '최종선택'}
+          </button>
+          <button
+            className="btn btn-ghost full-width abstain-btn"
+            disabled={state.iSubmitted}
+            onClick={onAbstain}
+          >
+            기권
           </button>
         </footer>
       </div>

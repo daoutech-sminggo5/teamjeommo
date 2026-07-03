@@ -6,9 +6,11 @@ interface VoteBoxProps {
   state: RoomState;
   onSelect: (item: string) => void;
   onSubmit: () => void;
+  onAbstain: () => void;
 }
 
-export function VoteBox({ state, onSelect, onSubmit }: VoteBoxProps) {
+export function VoteBox({ state, onSelect, onSubmit, onAbstain }: VoteBoxProps) {
+  const abstained = state.iSubmitted && state.mySelection === null;
   const votedCount = state.members.filter((m) => m.submitted).length;
   const total = state.members.length;
 
@@ -24,8 +26,8 @@ export function VoteBox({ state, onSelect, onSubmit }: VoteBoxProps) {
           <aside className="phase-status">
             {state.iSubmitted ? (
               <div className="status-locked">
-                <div className="status-emoji">✅</div>
-                <p className="status-main">투표 완료!</p>
+                <div className="status-emoji">{abstained ? '🙅' : '✅'}</div>
+                <p className="status-main">{abstained ? '기권했어요' : '투표 완료!'}</p>
                 <p className="status-sub">결과 집계를 기다리는 중…</p>
               </div>
             ) : (
@@ -68,6 +70,13 @@ export function VoteBox({ state, onSelect, onSubmit }: VoteBoxProps) {
             onClick={onSubmit}
           >
             {state.iSubmitted ? '투표 완료' : '투표하기'}
+          </button>
+          <button
+            className="btn btn-ghost full-width abstain-btn"
+            disabled={state.iSubmitted}
+            onClick={onAbstain}
+          >
+            기권
           </button>
         </footer>
       </div>
